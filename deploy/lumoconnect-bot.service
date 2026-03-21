@@ -1,0 +1,15 @@
+[Unit]
+Description=LumoConnect Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/lumoconnect-bot
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/lumoconnect-bot/.venv/bin/python /opt/lumoconnect-bot/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
